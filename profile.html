@@ -27,7 +27,7 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Top Bar */
+    /* Top Bar — phone icon styled in sage/mint (never red) */
     .top-bar {
       background: var(--slate-dark);
       color: #e6f0ef;
@@ -44,43 +44,54 @@
       align-items: center;
       gap: 10px;
     }
-    .top-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .top-links a { display: inline-flex; align-items: center; gap: 6px; }
+    .icon-sage { color: #9fd0c4; font-weight: 700; }
     .back-link { color: #b7d7d0; font-weight: 600; }
 
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Hero */
+    /* Hero with Bigger & Clearer Logo */
     .hero { padding: 40px 0 24px; }
     .hero-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-top: 6px solid var(--sage);
       border-radius: 16px;
-      padding: 34px;
+      padding: 36px;
       display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 30px;
+      grid-template-columns: 270px 1fr;
+      gap: 36px;
       align-items: center;
       box-shadow: 0 10px 28px rgba(20, 45, 47, 0.05);
     }
     .logo-box {
-      background: var(--bg-mint);
+      background: var(--white);
       border: 2px solid #c4dbd6;
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 20px;
       text-align: center;
+      box-shadow: 0 6px 18px rgba(20, 45, 47, 0.06);
     }
-    .logo-box img { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto; object-fit: contain; }
+    .logo-box img {
+      width: 100%;
+      max-width: 225px;
+      height: 175px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      image-rendering: -webkit-optimize-contrast;
+    }
     .exp-pill {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 12px;
       background: var(--slate-dark);
       color: #e6f0ef;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
     .welcome-kicker {
@@ -95,8 +106,8 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: 6px; }
-    .tagline { font-size: 1.05rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.95rem, 4vw, 2.65rem); line-height: 1.15; margin-bottom: 6px; }
+    .tagline { font-size: 1.08rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 14px; }
     .hero-meta { font-size: 0.94rem; color: var(--slate-mid); margin-bottom: 20px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
@@ -125,56 +136,105 @@
     .section-head h2 { font-size: 1.6rem; color: var(--slate-dark); margin-bottom: 6px; }
     .section-head p { color: var(--text-muted); font-size: 0.96rem; }
 
-    /* About + Founder */
-    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
-    .card {
-      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
-      padding: 26px; box-shadow: 0 4px 16px rgba(20, 45, 47, 0.03);
+    /* Founder LEFT, About Us RIGHT — Equal Space + Smooth Animation */
+    .founder-about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
     }
-    .card p + p { margin-top: 12px; }
-    .highlights {
-      margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    .equal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sage);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(20, 45, 47, 0.04);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease, box-shadow 0.25s ease;
     }
-    .hl-item {
-      background: var(--bg-mint); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; font-size: 0.86rem; font-weight: 600; color: var(--slate-mid);
+    .equal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .founder-card {
-      background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--sage);
-      border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(20, 45, 47, 0.03);
+    .equal-card:hover {
+      box-shadow: 0 12px 26px rgba(20, 45, 47, 0.08);
     }
     .founder-photo-wrap {
-      width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 16px;
-      border: 2px solid var(--border); background: var(--bg-mint);
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      background: var(--bg-mint);
     }
     .founder-photo-wrap img {
-      width: 100%; max-height: 300px; object-fit: cover; object-position: top center; display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
-    .founder-card h3 { font-size: 1.22rem; color: var(--slate-dark); margin-bottom: 4px; }
-    .founder-role { font-size: 0.88rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 10px; }
-    .founder-card p { font-size: 0.9rem; color: var(--slate-mid); margin-bottom: 12px; }
+    .equal-card h3 { font-size: 1.25rem; color: var(--slate-dark); margin-bottom: 4px; }
+    .founder-role { font-size: 0.9rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 12px; }
+    .equal-card p { font-size: 0.94rem; color: var(--slate-mid); }
+    .equal-card p + p { margin-top: 12px; }
     .membership-box {
-      background: var(--bg-mint); border-left: 3px solid var(--sage); padding: 10px 12px;
-      font-size: 0.84rem; color: var(--slate-mid);
+      margin-top: auto;
+      background: var(--bg-mint);
+      border-left: 3px solid var(--sage);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--slate-mid);
     }
     .quote-line {
-      margin-top: 12px; font-style: italic; font-size: 0.9rem; color: var(--sage-dark); font-weight: 600;
+      margin-top: 12px;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+    .highlights {
+      margin-top: auto;
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .hl-item {
+      background: var(--bg-mint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--slate-mid);
     }
 
-    /* Services */
+    /* Services (index.html cards) */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .service-card {
       background: var(--white); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px; box-shadow: 0 4px 16px rgba(20, 45, 47, 0.03);
+      padding: 24px; box-shadow: 0 4px 16px rgba(20, 45, 47, 0.03);
+      display: flex; flex-direction: column;
     }
-    .service-card h3 { font-size: 1.08rem; color: var(--slate-dark); margin-bottom: 6px; }
-    .service-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px; }
-    .service-card ul { padding-left: 16px; font-size: 0.84rem; color: var(--slate-mid); display: grid; gap: 4px; }
+    .service-num {
+      display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center;
+      border-radius: 10px; background: var(--sage-soft); color: var(--sage-dark);
+      font-weight: 800; font-size: 0.92rem; margin-bottom: 12px;
+    }
+    .service-card h3 { font-size: 1.1rem; color: var(--slate-dark); margin-bottom: 8px; }
+    .service-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+    .card-link { margin-top: auto; font-size: 0.88rem; font-weight: 700; color: var(--sage-dark); text-decoration: underline; }
 
-    /* Brand Scroll */
+    /* Brand Scroll (services.html brands) */
     .brand-marquee {
       margin-top: 24px; background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 0; overflow: hidden; position: relative;
+      border-radius: 12px; padding: 16px 0; overflow: hidden;
     }
     .brand-label {
       text-align: center; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
@@ -195,7 +255,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Projects Slider */
+    /* Projects Slider (index.html) */
     .slider-controls { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 12px; }
     .slider-btn {
       background: var(--white); border: 1px solid var(--border); color: var(--slate-dark);
@@ -227,55 +287,37 @@
       overflow: hidden; box-shadow: 0 6px 20px rgba(20, 45, 47, 0.04);
     }
     .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f2123; }
-    .video-frame video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .video-body { padding: 20px; }
     .video-body h3 { font-size: 1.08rem; margin-bottom: 6px; }
     .video-body p { font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Process */
-    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-    .process-step {
-      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px 14px; text-align: center;
+    /* Contact — Map LEFT, Details RIGHT */
+    .contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; margin-bottom: 36px; align-items: stretch; }
+    .map-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; min-height: 310px;
     }
-    .step-badge {
-      display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center;
-      border-radius: 50%; background: var(--slate-dark); color: #b7d7d0; font-weight: 700; margin-bottom: 8px; font-size: 0.85rem;
-    }
-    .process-step h4 { font-size: 0.96rem; margin-bottom: 4px; }
-    .process-step p { font-size: 0.82rem; color: var(--text-muted); }
-
-    /* Contact */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; margin-bottom: 36px; }
+    .map-card iframe { width: 100%; height: 100%; min-height: 310px; border: 0; display: block; }
     .contact-card {
       background: var(--slate-dark); color: var(--white); border-radius: 14px;
       padding: 28px; border-top: 5px solid var(--sage);
+      display: flex; flex-direction: column; justify-content: center;
     }
     .contact-card h3 { font-size: 1.35rem; color: #e6f0ef; margin-bottom: 10px; }
     .contact-card p { color: #b7d7d0; font-size: 0.92rem; margin-bottom: 16px; }
     .contact-list { font-size: 0.92rem; line-height: 1.95; color: #e6f0ef; }
     .contact-list a { color: #b7d7d0; text-decoration: underline; }
-    .map-card {
-      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; min-height: 300px;
-    }
-    .map-card iframe { width: 100%; height: 100%; min-height: 300px; border: 0; display: block; }
 
     footer {
       text-align: center; padding: 20px; font-size: 0.82rem; color: var(--text-muted);
       border-top: 1px solid var(--border); background: var(--white);
     }
 
-    @media (max-width: 960px) {
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-    }
     @media (max-width: 900px) {
-      .hero-card, .about-grid, .videos-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-card, .founder-about-grid, .videos-grid, .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .process-grid { grid-template-columns: 1fr; }
       .highlights { grid-template-columns: 1fr; }
     }
   </style>
@@ -285,8 +327,8 @@
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="top-links">
-        <a href="tel:+919843755955">&#128222; +91 98437 55955</a>
-        <a href="mailto:info@balajiconstructioncbe.com">&#9993; info@balajiconstructioncbe.com</a>
+        <a href="tel:+919843755955"><span class="icon-sage" aria-hidden="true">&#9742;</span> +91 98437 55955</a>
+        <a href="mailto:info@balajiconstructioncbe.com"><span class="icon-sage" aria-hidden="true">&#9993;</span> info@balajiconstructioncbe.com</a>
       </div>
       <a class="back-link" href="index.html">&larr; Back to Main Website</a>
     </div>
@@ -304,7 +346,7 @@
         <div>
           <span class="welcome-kicker">Welcome to Balaji Construction</span>
           <h1>BALAJI CONSTRUCTION</h1>
-          <div class="tagline">Building Trust. Creating Lasting Value.</div>
+          <div class="tagline">Build on Experience. Defined by Excellence.</div>
           <p class="hero-meta">
             <strong>Founder &amp; Managing Director:</strong> Er. C. Thirunavukkarasu, M.E. (Structural), M.I.S.S.E.<br />
             <strong>Location:</strong> #67, Dr. Radhakrishna Road, Gandhipuram, Coimbatore, Tamil Nadu 641012
@@ -319,32 +361,21 @@
     </section>
 
     <nav class="quick-nav" aria-label="Profile sections">
-      <a href="#about">About &amp; Founder</a>
+      <a href="#about">Founder &amp; About Us</a>
       <a href="#services">Services &amp; Brands</a>
       <a href="#projects">Our Projects</a>
       <a href="#videos">Project Videos</a>
-      <a href="#process">Our Process</a>
       <a href="#contact">Location &amp; Contact</a>
     </nav>
 
-    <!-- About & Founder -->
+    <!-- Founder LEFT, About Us RIGHT -->
     <section id="about">
       <div class="section-head">
-        <h2>About Us &amp; Our Founder</h2>
+        <h2>Our Founder &amp; About Us</h2>
         <p>More than two decades of construction experience across Coimbatore and Tamil Nadu.</p>
       </div>
-      <div class="about-grid">
-        <div class="card">
-          <p><strong>Balaji Construction</strong> specializes in delivering premium residential, commercial, and renovation projects. We combine quality craftsmanship, innovative designs, and timely execution to create spaces that last for generations.</p>
-          <p>Proudly delivering excellence under its current name since 2022 (previously known as <strong>Sagham Construction</strong>), our journey is built on more than 20 years of construction experience, quality workmanship, and a strong commitment to lasting value.</p>
-          <div class="highlights">
-            <div class="hl-item">Premium Quality Materials</div>
-            <div class="hl-item">Experienced Professionals</div>
-            <div class="hl-item">On-Time Project Delivery</div>
-            <div class="hl-item">Customer Satisfaction</div>
-          </div>
-        </div>
-        <div class="founder-card">
+      <div class="founder-about-grid">
+        <div class="equal-card animate-on-scroll">
           <div class="founder-photo-wrap">
             <img src="images/founder2.jpeg" alt="Er. C. Thirunavukkarasu, Founder and Managing Director of Balaji Construction" />
           </div>
@@ -357,51 +388,52 @@
           </div>
           <div class="quote-line">“We don't just build structures — we build trust.”</div>
         </div>
+
+        <div class="equal-card animate-on-scroll">
+          <h3>About Us</h3>
+          <div class="founder-role">Building Excellence with Trust &amp; Quality</div>
+          <p><strong>Balaji Construction</strong> specializes in delivering premium residential, commercial, and renovation projects. We combine quality craftsmanship, innovative designs, and timely execution to create spaces that last for generations.</p>
+          <p>Proudly delivering excellence under its current name since 2022 (previously known as <strong>Sagham Construction</strong>), our journey is built on more than 20 years of construction experience, quality workmanship, and a strong commitment to lasting value.</p>
+          <div class="highlights">
+            <div class="hl-item">Premium Quality Materials</div>
+            <div class="hl-item">Experienced Professionals</div>
+            <div class="hl-item">On-Time Project Delivery</div>
+            <div class="hl-item">Customer Satisfaction</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Services & Brand Scroll -->
+    <!-- Services (index.html) & Brands (services.html) -->
     <section id="services">
       <div class="section-head">
-        <h2>Our Services &amp; Trusted Brands</h2>
-        <p>Comprehensive construction solutions tailored to residential, commercial, structural, and renovation projects.</p>
+        <h2>Our Services</h2>
+        <p>We provide quality construction solutions with innovative design, strong engineering and reliable execution.</p>
       </div>
       <div class="services-grid">
         <div class="service-card">
+          <div class="service-num">01</div>
           <h3>Residential Construction</h3>
-          <p>Modern homes, villas, and turnkey residential projects built with precision.</p>
-          <ul>
-            <li>Independent Houses &amp; Villas</li>
-            <li>Duplex &amp; Turnkey Projects</li>
-            <li>Interior &amp; Exterior Finishing</li>
-          </ul>
+          <p>Complete home construction services including villas, individual houses and modern residential projects.</p>
+          <a class="card-link" href="services.html">Read More &rarr;</a>
         </div>
         <div class="service-card">
+          <div class="service-num">02</div>
           <h3>Commercial Construction</h3>
-          <p>Office buildings, commercial complexes, and business spaces designed for success.</p>
-          <ul>
-            <li>Offices &amp; Retail Spaces</li>
-            <li>Shopping Complexes</li>
-            <li>Warehouses &amp; Industrial Sheds</li>
-          </ul>
+          <p>Professional construction solutions for offices, shops, apartments and commercial buildings.</p>
+          <a class="card-link" href="services.html">Read More &rarr;</a>
         </div>
         <div class="service-card">
+          <div class="service-num">03</div>
           <h3>Structural Engineering</h3>
-          <p>Safe, durable, and technically sound structural engineering solutions.</p>
-          <ul>
-            <li>Structural &amp; Foundation Design</li>
-            <li>RCC Works &amp; Analysis</li>
-            <li>Site Supervision</li>
-          </ul>
+          <p>Expert structural planning, RCC design and engineering solutions for safe buildings.</p>
+          <a class="card-link" href="services.html">Read More &rarr;</a>
         </div>
         <div class="service-card">
+          <div class="service-num">04</div>
           <h3>Renovation Works</h3>
-          <p>Transforming existing spaces with modern renovation and remodeling services.</p>
-          <ul>
-            <li>Home &amp; Office Renovation</li>
-            <li>Kitchen Remodeling</li>
-            <li>Painting, Repair &amp; Maintenance</li>
-          </ul>
+          <p>Transform your existing spaces with renovation, remodeling and interior improvement.</p>
+          <a class="card-link" href="services.html">Read More &rarr;</a>
         </div>
       </div>
 
@@ -424,95 +456,55 @@
       </div>
     </section>
 
-    <!-- Projects Slider -->
-   <!-- project gallery -->
-	<section class="projects-section">
-    <div class="container">
-        <div class="section-title">
-            <h2>Our Projects</h2>
-            <p>Explore some of our completed residential, commercial and renovation projects.</p>
+    <!-- Projects Slider (index.html) -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Our Projects</h2>
+        <p>Explore some of our completed residential, commercial and renovation projects.</p>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" type="button" onclick="slideProjects(-1)">&larr; Prev</button>
+        <button class="slider-btn" type="button" onclick="slideProjects(1)">Next &rarr;</button>
+      </div>
+      <div class="projects-slider" id="projectsSlider">
+        <div class="proj-card">
+          <div class="proj-tag">Residential Construction</div>
+          <h3>Luxury Villa</h3>
+          <p>Explore some of our completed residential projects.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
         </div>
-
-        <div class="swiper projectSwiper">
-            <div class="swiper-wrapper">
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project1.png" alt="Luxury villa residential construction project">
-                        <div class="project-content">
-                            <h3>Luxury Villa</h3>
-                            <p>Residential Construction</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project2.png" alt="Commercial complex construction project">
-                        <div class="project-content">
-                            <h3>Commercial Complex</h3>
-                            <p>Office & Business Space</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project3.png" alt="Modern interior design project">
-                        <div class="project-content">
-                            <h3>Modern Interior</h3>
-                            <p>Premium Interior Design</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project4.png" alt="Apartment construction project">
-                        <div class="project-content">
-                            <h3>Apartment Project</h3>
-                            <p>Modern Living Spaces</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project5.png" alt="Home renovation construction project">
-                        <div class="project-content">
-                            <h3>Home Renovation</h3>
-                            <p>Complete Home Makeover</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide">
-                    <div class="project-card">
-                        <img src="images/Project6.png" alt="Industrial building construction project">
-                        <div class="project-content">
-                            <h3>Industrial Building</h3>
-                            <p>Industrial Construction</p>
-                            <a href="project.html">View Project →</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="swiper-pagination"  ></div>
-
-            <div class="swiper-button-next"style="color:#fff;" ></div>
-            <div class="swiper-button-prev"style="color:#fff;" ></div>
-
+        <div class="proj-card">
+          <div class="proj-tag">Office & Business Space</div>
+          <h3>Commercial Complex</h3>
+          <p>Functional commercial spaces built for durability.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
         </div>
-    </div>
-</section>
-   <!-- end -->
+        <div class="proj-card">
+          <div class="proj-tag">Premium Interior Design</div>
+          <h3>Modern Interior</h3>
+          <p>Contemporary interiors with refined finishes.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-tag">Modern Living Spaces</div>
+          <h3>Apartment Project</h3>
+          <p>Multi-storey homes engineered for comfort.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-tag">Complete Home Makeover</div>
+          <h3>Home Renovation</h3>
+          <p>Thoughtful remodeling and structural upgrades.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-tag">Industrial Construction</div>
+          <h3>Industrial Building</h3>
+          <p>Heavy-duty facilities and industrial works.</p>
+          <a class="proj-link" href="project.html">View Project &rarr;</a>
+        </div>
+      </div>
+    </section>
 
     <!-- Project Videos -->
     <section id="videos">
@@ -548,48 +540,21 @@
       </div>
     </section>
 
-    <!-- 5-Step Process -->
-    <section id="process">
-      <div class="section-head">
-        <h2>Our Construction Process</h2>
-        <p>A clear and structured approach from the first conversation to project handover.</p>
-      </div>
-      <div class="process-grid">
-        <div class="process-step">
-          <div class="step-badge">01</div>
-          <h4>Consultation</h4>
-          <p>Understanding requirements, expectations &amp; project goals.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-badge">02</div>
-          <h4>Planning</h4>
-          <p>Attention to scope, materials &amp; execution plan.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-badge">03</div>
-          <h4>Estimation</h4>
-          <p>Clear and straightforward project cost discussion.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-badge">04</div>
-          <h4>Construction</h4>
-          <p>Quality, safety &amp; precision at every stage.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-badge">05</div>
-          <h4>Handover</h4>
-          <p>Responsible completion and timely final delivery.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Location -->
+    <!-- Contact — Map LEFT, Details RIGHT -->
     <section id="contact">
       <div class="section-head">
         <h2>Our Location &amp; Contact</h2>
         <p>Visit our office in Gandhipuram, Coimbatore for project discussions and consultations.</p>
       </div>
       <div class="contact-grid">
+        <div class="map-card">
+          <iframe
+            title="Balaji Construction Gandhipuram Coimbatore Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=67+Dr+Radhakrishna+Road+Gandhipuram+Coimbatore+641012&output=embed">
+          </iframe>
+        </div>
         <div class="contact-card">
           <h3>Balaji Construction</h3>
           <p>Working Hours: Monday – Saturday, 9:00 AM – 5:00 PM</p>
@@ -599,14 +564,6 @@
             <strong>Email:</strong> <a href="mailto:info@balajiconstructioncbe.com">info@balajiconstructioncbe.com</a><br />
             <strong>Website:</strong> <a href="https://balajiconstructioncbe.com/" target="_blank" rel="noopener">balajiconstructioncbe.com</a>
           </div>
-        </div>
-        <div class="map-card">
-          <iframe
-            title="Balaji Construction Gandhipuram Coimbatore Map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=67+Dr+Radhakrishna+Road+Gandhipuram+Coimbatore+641012&output=embed">
-          </iframe>
         </div>
       </div>
     </section>
@@ -623,6 +580,23 @@
       if (!slider) return;
       slider.scrollBy({ left: direction * 340, behavior: "smooth" });
     }
+
+    (function () {
+      const items = document.querySelectorAll(".animate-on-scroll");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("is-visible"), idx * 120);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => observer.observe(el));
+    })();
   </script>
 
 </body>
