@@ -136,68 +136,106 @@
     .section-head h2 { font-size: 1.6rem; color: var(--slate-dark); margin-bottom: 6px; }
     .section-head p { color: var(--text-muted); font-size: 0.96rem; }
 
-    /* Founder LEFT, About Us RIGHT — Equal Space + Smooth Animation */
-    .founder-about-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      align-items: stretch;
-    }
-    .equal-card {
+    /* Founder Showcase (about.html style) + About Us */
+    .founder-showcase {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--sage);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: 0 4px 16px rgba(20, 45, 47, 0.04);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(20, 45, 47, 0.06);
+      margin-bottom: 24px;
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.65s ease, transform 0.65s ease, box-shadow 0.25s ease;
     }
-    .equal-card.is-visible {
+    .founder-showcase.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .equal-card:hover {
-      box-shadow: 0 12px 26px rgba(20, 45, 47, 0.08);
-    }
     .founder-photo-wrap {
       width: 100%;
-      border-radius: 12px;
+      border-radius: 22px;
       overflow: hidden;
-      margin-bottom: 16px;
-      border: 2px solid var(--border);
+      border: 3px solid var(--sage);
       background: var(--bg-mint);
+      box-shadow: 0 12px 26px rgba(20, 45, 47, 0.09);
     }
     .founder-photo-wrap img {
       width: 100%;
-      height: 240px;
+      height: 410px;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
-    .equal-card h3 { font-size: 1.25rem; color: var(--slate-dark); margin-bottom: 4px; }
-    .founder-role { font-size: 0.9rem; font-weight: 600; color: var(--sage-dark); margin-bottom: 12px; }
-    .equal-card p { font-size: 0.94rem; color: var(--slate-mid); }
-    .equal-card p + p { margin-top: 12px; }
-    .membership-box {
-      margin-top: auto;
-      background: var(--bg-mint);
-      border-left: 3px solid var(--sage);
-      padding: 12px 14px;
-      font-size: 0.86rem;
-      color: var(--slate-mid);
+    .founder-details h3 {
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      line-height: 1.12;
+      font-weight: 900;
+      color: var(--slate-dark);
+      margin-bottom: 10px;
     }
+    .founder-role {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 18px;
+    }
+    .founder-details p {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .founder-divider {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--slate-dark);
+      margin: 18px 0 14px;
+    }
+    .membership-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      margin-bottom: 4px;
+    }
+    .membership-box {
+      font-size: 1.06rem;
+      color: var(--slate-dark);
+      line-height: 1.5;
+    }
+    .membership-box strong { font-weight: 800; }
     .quote-line {
-      margin-top: 12px;
+      margin-top: 14px;
       font-style: italic;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       color: var(--sage-dark);
       font-weight: 600;
     }
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sage);
+      border-radius: 16px;
+      padding: 30px 36px;
+      box-shadow: 0 6px 20px rgba(20, 45, 47, 0.04);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .about-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .about-card h3 { font-size: 1.35rem; color: var(--slate-dark); margin-bottom: 6px; }
+    .about-card p { font-size: 0.96rem; color: var(--slate-mid); }
+    .about-card p + p { margin-top: 10px; }
     .highlights {
       margin-top: auto;
       padding-top: 18px;
@@ -215,70 +253,261 @@
       color: var(--slate-mid);
     }
 
-    /* Services (index.html cards) */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    /* Services (index.html screenshot style) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
     .service-card {
-      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px; box-shadow: 0 4px 16px rgba(20, 45, 47, 0.03);
-      display: flex; flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 24px 32px;
+      box-shadow: 0 10px 26px rgba(20, 45, 47, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .service-num {
-      display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center;
-      border-radius: 10px; background: var(--sage-soft); color: var(--sage-dark);
-      font-weight: 800; font-size: 0.92rem; margin-bottom: 12px;
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(20, 45, 47, 0.11);
     }
-    .service-card h3 { font-size: 1.1rem; color: var(--slate-dark); margin-bottom: 8px; }
-    .service-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
-    .card-link { margin-top: auto; font-size: 0.88rem; font-weight: 700; color: var(--sage-dark); text-decoration: underline; }
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      color: var(--sage);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+    .service-card h3 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--slate-dark);
+      margin-bottom: 18px;
+    }
+    .service-card p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .card-link {
+      margin-top: auto;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--sage);
+      text-decoration: none;
+    }
+    .card-link:hover {
+      color: var(--sage-dark);
+      text-decoration: underline;
+    }
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
 
-    /* Brand Scroll (services.html brands) */
+    /* Brands We Trust (services.html screenshot style) */
     .brand-marquee {
-      margin-top: 24px; background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 0; overflow: hidden;
+      margin-top: 32px;
+      padding: 18px 0 8px;
+      overflow: hidden;
+    }
+    .brand-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
     }
     .brand-label {
-      text-align: center; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--sage-dark); margin-bottom: 12px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--slate-dark);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .brand-viewport {
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0 14px;
     }
     .brand-track {
-      display: flex; gap: 14px; width: max-content;
-      animation: scrollBrands 24s linear infinite;
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scrollBrands 26s linear infinite;
     }
     .brand-track:hover { animation-play-state: paused; }
     .brand-chip {
-      background: var(--bg-mint); border: 1px solid #c4dbd6; color: var(--slate-dark);
-      font-weight: 700; font-size: 0.9rem; padding: 10px 20px; border-radius: 999px;
-      white-space: nowrap;
+      width: 245px;
+      height: 145px;
+      flex: 0 0 245px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(20, 45, 47, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      gap: 6px;
     }
+    .brand-chip .b-main {
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand-chip .b-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .brand-chip.ultratech .b-main { color: #1b365d; }
+    .brand-chip.jsw .b-main { color: #1c3f94; }
+    .brand-chip.jsw .b-accent { color: #d9232e; font-size: 0.85rem; font-weight: 800; }
+    .brand-chip.asian .b-main { color: #c8102e; }
+    .brand-chip.kajaria .b-main { color: #17387a; font-style: italic; }
+    .brand-chip.astral .b-main { color: #163a70; }
+    .brand-chip.astral .b-accent { color: #b6874a; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.14em; }
+    .brand-chip.supreme .b-main { color: #142d2f; }
     @keyframes scrollBrands {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Projects Slider (index.html) */
-    .slider-controls { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 12px; }
-    .slider-btn {
-      background: var(--white); border: 1px solid var(--border); color: var(--slate-dark);
-      padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
-    }
-    .slider-btn:hover { background: var(--sage-soft); border-color: var(--sage); }
-    .projects-slider {
-      display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: 10px; scrollbar-width: thin;
+    /* Projects Slider (index.html style) */
+    .carousel-shell { position: relative; }
+    .projects-viewport { overflow: hidden; width: 100%; }
+    .projects-track {
+      display: flex;
+      gap: 22px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .proj-card {
-      flex: 0 0 320px; scroll-snap-align: start;
-      background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--sage);
-      border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      flex: 0 0 calc((100% - 44px) / 3);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 45, 47, 0.06);
+      display: flex;
+      flex-direction: column;
     }
-    .proj-tag {
-      display: inline-block; background: var(--sage-soft); color: var(--sage-dark);
-      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; width: fit-content;
+    .proj-img-wrap {
+      width: 100%;
+      height: 235px;
+      background: #e6f2ef;
+      overflow: hidden;
     }
-    .proj-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
-    .proj-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
-    .proj-link { font-size: 0.86rem; font-weight: 700; color: var(--sage-dark); text-decoration: underline; }
+    .proj-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .proj-img-wrap.img-fallback {
+      background: linear-gradient(135deg, #142d2f 0%, #2f6b64 60%, #76ab9f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e6f2ef;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+    .proj-img-wrap.img-fallback::after {
+      content: "Balaji Construction Project";
+    }
+    .proj-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .proj-card h3 { font-size: 1.28rem; font-weight: 800; color: var(--slate-dark); margin-bottom: 6px; }
+    .proj-sub { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 14px; }
+    .proj-link {
+      margin-top: auto;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .proj-link:hover { text-decoration: underline; }
+    .carousel-arrow {
+      position: absolute;
+      top: 118px;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(20, 45, 47, 0.72);
+      color: #ffffff;
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-arrow:hover { background: var(--slate-dark); }
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 0;
+      background: #c5d8d4;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--sage-dark);
+    }
+    @media (max-width: 900px) {
+      .proj-card { flex: 0 0 calc((100% - 22px) / 2); }
+    }
+    @media (max-width: 600px) {
+      .proj-card { flex: 0 0 100%; }
+    }
 
     /* Videos */
     .videos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -315,7 +544,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero-card, .founder-about-grid, .videos-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-card, .founder-showcase, .videos-grid, .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .highlights { grid-template-columns: 1fr; }
@@ -346,7 +575,7 @@
         <div>
           <span class="welcome-kicker">Welcome to Balaji Construction</span>
           <h1>BALAJI CONSTRUCTION</h1>
-          <div class="tagline">Build on Experience. Defined by Excellence.</div>
+          <div class="tagline">Build ob Experience. Defined by Excellence</div>
           <p class="hero-meta">
             <strong>Founder &amp; Managing Director:</strong> Er. C. Thirunavukkarasu, M.E. (Structural), M.I.S.S.E.<br />
             <strong>Location:</strong> #67, Dr. Radhakrishna Road, Gandhipuram, Coimbatore, Tamil Nadu 641012
@@ -368,38 +597,42 @@
       <a href="#contact">Location &amp; Contact</a>
     </nav>
 
-    <!-- Founder LEFT, About Us RIGHT -->
+    <!-- Founder (about.html style) & About Us -->
     <section id="about">
       <div class="section-head">
         <h2>Our Founder &amp; About Us</h2>
         <p>More than two decades of construction experience across Coimbatore and Tamil Nadu.</p>
       </div>
-      <div class="founder-about-grid">
-        <div class="equal-card animate-on-scroll">
-          <div class="founder-photo-wrap">
-            <img src="images/founder2.jpeg" alt="Er. C. Thirunavukkarasu, Founder and Managing Director of Balaji Construction" />
-          </div>
-          <h3>Er. C. Thirunavukkarasu</h3>
+
+      <div class="founder-showcase animate-on-scroll">
+        <div class="founder-photo-wrap">
+          <img src="images/founder2.jpeg" alt="Er. C. Thirunavukkarasu, Founder and Managing Director of Balaji Construction" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://balajiconstructioncbe.com/images/founder2.jpeg';}" />
+        </div>
+        <div class="founder-details">
+          <h3>Er. C.<br />Thirunavukkarasu</h3>
           <div class="founder-role">Founder &amp; Managing Director</div>
-          <p>Based in Coimbatore, Tamil Nadu, Er. C. Thirunavukkarasu founded Balaji Construction with a vision to deliver premium residential and commercial projects with trust, quality, and precision.</p>
+          <p>Based in Coimbatore, Tamil Nadu, Er. C. Thirunavukkarasu founded Balaji Construction with a vision to deliver premium residential and commercial projects with trust, quality and precision.</p>
+          <p>His leadership reflects a commitment to dependable construction, careful execution and long-term value for every client.</p>
+          <div class="founder-divider" aria-hidden="true"></div>
+          <div class="membership-label">Professional Membership</div>
           <div class="membership-box">
             <strong>Indian Society of Structural Engineers (ISSE)</strong><br />
-            Membership No.: M-1335
+            Membership No.: <strong>M-1335</strong>
           </div>
-          <div class="quote-line">“We don't just build structures — we build trust.”</div>
+          <div class="quote-line">&ldquo;We don&rsquo;t just build structures &mdash; we build trust.&rdquo;</div>
         </div>
+      </div>
 
-        <div class="equal-card animate-on-scroll">
-          <h3>About Us</h3>
-          <div class="founder-role">Building Excellence with Trust &amp; Quality</div>
-          <p><strong>Balaji Construction</strong> specializes in delivering premium residential, commercial, and renovation projects. We combine quality craftsmanship, innovative designs, and timely execution to create spaces that last for generations.</p>
-          <p>Proudly delivering excellence under its current name since 2022 (previously known as <strong>Sagham Construction</strong>), our journey is built on more than 20 years of construction experience, quality workmanship, and a strong commitment to lasting value.</p>
-          <div class="highlights">
-            <div class="hl-item">Premium Quality Materials</div>
-            <div class="hl-item">Experienced Professionals</div>
-            <div class="hl-item">On-Time Project Delivery</div>
-            <div class="hl-item">Customer Satisfaction</div>
-          </div>
+      <div class="about-card animate-on-scroll">
+        <h3>About Us</h3>
+        <div class="founder-role">Building Excellence with Trust &amp; Quality</div>
+        <p><strong>Balaji Construction</strong> specializes in delivering premium residential, commercial, and renovation projects. We combine quality craftsmanship, innovative designs, and timely execution to create spaces that last for generations.</p>
+        <p>Proudly delivering excellence under its current name since 2022 (previously known as <strong>Sagham Construction</strong>), our journey is built on more than 20 years of construction experience, quality workmanship, and a strong commitment to lasting value.</p>
+        <div class="highlights">
+          <div class="hl-item">Premium Quality Materials</div>
+          <div class="hl-item">Experienced Professionals</div>
+          <div class="hl-item">On-Time Project Delivery</div>
+          <div class="hl-item">Customer Satisfaction</div>
         </div>
       </div>
     </section>
@@ -412,97 +645,125 @@
       </div>
       <div class="services-grid">
         <div class="service-card">
-          <div class="service-num">01</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 8L6 30h8v24h14V39h8v15h14V30h8L32 8z"/></svg>
+          </div>
           <h3>Residential Construction</h3>
           <p>Complete home construction services including villas, individual houses and modern residential projects.</p>
-          <a class="card-link" href="services.html">Read More &rarr;</a>
+          <a class="card-link" href="services.html">Read More</a>
         </div>
         <div class="service-card">
-          <div class="service-num">02</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M14 6h36v48H14V6zm8 8v6h6v-6h-6zm14 0v6h6v-6h-6zM22 25v6h6v-6h-6zm14 0v6h6v-6h-6zM22 36v6h6v-6h-6zm14 0v6h6v-6h-6zM28 46v8h8v-8h-8z"/></svg>
+          </div>
           <h3>Commercial Construction</h3>
           <p>Professional construction solutions for offices, shops, apartments and commercial buildings.</p>
-          <a class="card-link" href="services.html">Read More &rarr;</a>
+          <a class="card-link" href="services.html">Read More</a>
         </div>
         <div class="service-card">
-          <div class="service-num">03</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="14" r="5"/><path d="M29 19L16 54h6l5-13h10l5 13h6L35 19h-6zm0 16l3-9 3 9h-6z"/></svg>
+          </div>
           <h3>Structural Engineering</h3>
           <p>Expert structural planning, RCC design and engineering solutions for safe buildings.</p>
-          <a class="card-link" href="services.html">Read More &rarr;</a>
+          <a class="card-link" href="services.html">Read More</a>
         </div>
         <div class="service-card">
-          <div class="service-num">04</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M44 10c-5.2 0-9.6 3.5-10.9 8.3l-14.8 14.8c-1.1-.2-2.2-.3-3.3-.3-5.5 0-10 4.5-10 10 0 1.4.3 2.8.8 4l7.7-7.7 5.6 5.6-7.7 7.7c1.2.5 2.6.8 4 .8 5.5 0 10-4.5 10-10 0-1.1-.2-2.2-.5-3.3l14.8-14.8c4.8-1.3 8.3-5.7 8.3-10.9 0-1.7-.4-3.3-1-4.7l-6.4 6.4-5.6-5.6 6.4-6.4c-1.4-.6-3-1-4.7-1z"/></svg>
+          </div>
           <h3>Renovation Works</h3>
           <p>Transform your existing spaces with renovation, remodeling and interior improvement.</p>
-          <a class="card-link" href="services.html">Read More &rarr;</a>
+          <a class="card-link" href="services.html">Read More</a>
         </div>
       </div>
 
       <div class="brand-marquee">
-        <div class="brand-label">Brands We Trust</div>
-        <div class="brand-track">
-          <div class="brand-chip">UltraTech Cement</div>
-          <div class="brand-chip">JSW Steel</div>
-          <div class="brand-chip">Asian Paints</div>
-          <div class="brand-chip">Kajaria Tiles</div>
-          <div class="brand-chip">Astral Pipes</div>
-          <div class="brand-chip">Supreme Industries</div>
-          <div class="brand-chip">UltraTech Cement</div>
-          <div class="brand-chip">JSW Steel</div>
-          <div class="brand-chip">Asian Paints</div>
-          <div class="brand-chip">Kajaria Tiles</div>
-          <div class="brand-chip">Astral Pipes</div>
-          <div class="brand-chip">Supreme Industries</div>
+        <div class="brand-head">
+          <div class="brand-label">Brands We Trust</div>
+          <p class="brand-sub">We partner with leading construction material brands to ensure exceptional quality, durability and long-lasting performance in every project.</p>
+        </div>
+        <div class="brand-viewport">
+          <div class="brand-track">
+            <div class="brand-chip ultratech"><span class="b-main">UltraTech</span><span class="b-sub">The Engineer&rsquo;s Choice</span></div>
+            <div class="brand-chip jsw"><span class="b-accent">&#9650;</span><span class="b-main">JSW Steel</span><span class="b-sub">Structural Steel</span></div>
+            <div class="brand-chip asian"><span class="b-main">asianpaints</span><span class="b-sub">Exterior &amp; Interior</span></div>
+            <div class="brand-chip kajaria"><span class="b-main">Kajaria</span><span class="b-sub">Transform Your World</span></div>
+            <div class="brand-chip astral"><span class="b-accent">ASTRAL</span><span class="b-main">PIPES</span><span class="b-sub">Plumbing Systems</span></div>
+            <div class="brand-chip supreme"><span class="b-main">Supreme</span><span class="b-sub">Industries Ltd.</span></div>
+            <div class="brand-chip ultratech"><span class="b-main">UltraTech</span><span class="b-sub">The Engineer&rsquo;s Choice</span></div>
+            <div class="brand-chip jsw"><span class="b-accent">&#9650;</span><span class="b-main">JSW Steel</span><span class="b-sub">Structural Steel</span></div>
+            <div class="brand-chip asian"><span class="b-main">asianpaints</span><span class="b-sub">Exterior &amp; Interior</span></div>
+            <div class="brand-chip kajaria"><span class="b-main">Kajaria</span><span class="b-sub">Transform Your World</span></div>
+            <div class="brand-chip astral"><span class="b-accent">ASTRAL</span><span class="b-main">PIPES</span><span class="b-sub">Plumbing Systems</span></div>
+            <div class="brand-chip supreme"><span class="b-main">Supreme</span><span class="b-sub">Industries Ltd.</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Slider (index.html) -->
+    <!-- Projects Slider (index.html style) -->
     <section id="projects">
       <div class="section-head">
         <h2>Our Projects</h2>
         <p>Explore some of our completed residential, commercial and renovation projects.</p>
       </div>
-      <div class="slider-controls">
-        <button class="slider-btn" type="button" onclick="slideProjects(-1)">&larr; Prev</button>
-        <button class="slider-btn" type="button" onclick="slideProjects(1)">Next &rarr;</button>
-      </div>
-      <div class="projects-slider" id="projectsSlider">
-        <div class="proj-card">
-          <div class="proj-tag">Residential Construction</div>
-          <h3>Luxury Villa</h3>
-          <p>Explore some of our completed residential projects.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
+      <div class="carousel-shell">
+        <button class="carousel-arrow prev" type="button" aria-label="Previous project" onclick="moveProjectSlide(-1)">&lsaquo;</button>
+        <button class="carousel-arrow next" type="button" aria-label="Next project" onclick="moveProjectSlide(1)">&rsaquo;</button>
+        <div class="projects-viewport">
+          <div class="projects-track" id="projectsTrack">
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/luxury-villa.jpg" alt="Luxury Villa" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Luxury Villa</h3>
+                <p class="proj-sub">Residential Construction</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/commercial-complex.jpg" alt="Commercial Complex" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Commercial Complex</h3>
+                <p class="proj-sub">Office &amp; Business Space</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/modern-interior.jpg" alt="Modern Interior" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Modern Interior</h3>
+                <p class="proj-sub">Premium Interior Design</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/apartment-project.jpg" alt="Apartment Project" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Apartment Project</h3>
+                <p class="proj-sub">Modern Living Spaces</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/home-renovation.jpg" alt="Home Renovation" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Home Renovation</h3>
+                <p class="proj-sub">Complete Home Makeover</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-img-wrap"><img src="https://balajiconstructioncbe.com/images/industrial-building.jpg" alt="Industrial Building" onerror="this.closest('.proj-img-wrap').classList.add('img-fallback');this.remove();" /></div>
+              <div class="proj-body">
+                <h3>Industrial Building</h3>
+                <p class="proj-sub">Industrial Construction</p>
+                <a class="proj-link" href="project.html">View Project &rarr;</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="proj-card">
-          <div class="proj-tag">Office & Business Space</div>
-          <h3>Commercial Complex</h3>
-          <p>Functional commercial spaces built for durability.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
-        </div>
-        <div class="proj-card">
-          <div class="proj-tag">Premium Interior Design</div>
-          <h3>Modern Interior</h3>
-          <p>Contemporary interiors with refined finishes.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
-        </div>
-        <div class="proj-card">
-          <div class="proj-tag">Modern Living Spaces</div>
-          <h3>Apartment Project</h3>
-          <p>Multi-storey homes engineered for comfort.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
-        </div>
-        <div class="proj-card">
-          <div class="proj-tag">Complete Home Makeover</div>
-          <h3>Home Renovation</h3>
-          <p>Thoughtful remodeling and structural upgrades.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
-        </div>
-        <div class="proj-card">
-          <div class="proj-tag">Industrial Construction</div>
-          <h3>Industrial Building</h3>
-          <p>Heavy-duty facilities and industrial works.</p>
-          <a class="proj-link" href="project.html">View Project &rarr;</a>
-        </div>
+        <div class="carousel-dots" id="projectDots" aria-label="Project slides"></div>
       </div>
     </section>
 
@@ -575,11 +836,51 @@
   </footer>
 
   <script>
-    function slideProjects(direction) {
-      const slider = document.getElementById("projectsSlider");
-      if (!slider) return;
-      slider.scrollBy({ left: direction * 340, behavior: "smooth" });
+    let projectSlideIndex = 0;
+    function getVisibleCardsCount() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 900) return 2;
+      return 3;
     }
+    function renderProjectDots() {
+      const track = document.getElementById("projectsTrack");
+      const dotsWrap = document.getElementById("projectDots");
+      if (!track || !dotsWrap) return;
+      const total = track.children.length;
+      const visible = getVisibleCardsCount();
+      const pages = Math.max(1, total - visible + 1);
+      if (projectSlideIndex >= pages) projectSlideIndex = 0;
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < pages; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "carousel-dot" + (i === projectSlideIndex ? " active" : "");
+        btn.setAttribute("aria-label", "Go to slide " + (i + 1));
+        btn.onclick = () => { projectSlideIndex = i; updateProjectCarousel(); };
+        dotsWrap.appendChild(btn);
+      }
+    }
+    function updateProjectCarousel() {
+      const track = document.getElementById("projectsTrack");
+      if (!track || !track.children.length) return;
+      const card = track.children[0];
+      const gap = 22;
+      const step = card.getBoundingClientRect().width + gap;
+      track.style.transform = "translateX(-" + (projectSlideIndex * step) + "px)";
+      const dots = document.querySelectorAll("#projectDots .carousel-dot");
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === projectSlideIndex));
+    }
+    function moveProjectSlide(dir) {
+      const track = document.getElementById("projectsTrack");
+      if (!track) return;
+      const total = track.children.length;
+      const visible = getVisibleCardsCount();
+      const pages = Math.max(1, total - visible + 1);
+      projectSlideIndex = (projectSlideIndex + dir + pages) % pages;
+      updateProjectCarousel();
+    }
+    window.addEventListener("resize", () => { renderProjectDots(); updateProjectCarousel(); });
+    window.addEventListener("DOMContentLoaded", () => { renderProjectDots(); updateProjectCarousel(); });
 
     (function () {
       const items = document.querySelectorAll(".animate-on-scroll");
